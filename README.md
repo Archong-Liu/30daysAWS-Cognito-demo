@@ -52,6 +52,32 @@ npm start
    };
    ```
 
+### 設定 .env（強烈建議）
+
+在 `cognito-demo/.env` 建立環境變數檔，集中管理前端與 CDK 所需參數：
+
+```ini
+# CDK 部署（可選，未填則使用預設或本機 AWS 設定）
+AWS_ACCOUNT_ID=390402542308
+AWS_REGION=ap-east-1
+
+# Cognito（必填）
+REACT_APP_COGNITO_USER_POOL_ID=ap-east-1_XXXXXXXXX
+
+# API Gateway（後端部署完成後填入）
+REACT_APP_API_URL=https://<api-id>.execute-api.ap-east-1.amazonaws.com/prod/
+
+# Hosted UI（若使用重導式登入）
+REACT_APP_COGNITO_DOMAIN=your-domain-prefix.auth.ap-east-1.amazoncognito.com
+REACT_APP_REDIRECT_SIGN_IN=http://localhost:3000/
+REACT_APP_REDIRECT_SIGN_OUT=http://localhost:3000/
+```
+
+> 提示：
+> - `.env` 變更後請重新啟動 `npm start` 以載入新變數。
+> - `REACT_APP_API_URL` 可保留或不保留結尾斜線，程式會自動處理。
+> - 區域需與你的資源一致（如 ap-east-1）。
+
 ## 項目結構
 
 ```

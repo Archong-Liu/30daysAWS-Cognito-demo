@@ -51,6 +51,35 @@ const Home = () => {
     signInWithRedirect();
   };
 
+  const callEchoApi = async () => {
+    try {
+      const apiUrl = process.env.REACT_APP_API_URL; // 例如 https://xxxxx.execute-api.ap-east-1.amazonaws.com/prod
+      if (!apiUrl) {
+        alert('未設定 REACT_APP_API_URL');
+        return;
+      }
+      const session = await fetchAuthSession();
+      const idToken = session.tokens?.idToken?.toString();
+      if (!idToken) {
+        alert('尚未取得 id token，請先登入');
+        return;
+      }
+      const res = await fetch(`${apiUrl.replace(/\/$/, '')}/echo`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${idToken}`,
+          'Accept': 'application/json'
+        }
+      });
+      const json = await res.json();
+      console.log('Echo API response:', json);
+      alert(json?.message || '已呼叫後端');
+    } catch (e) {
+      console.error('呼叫 Echo API 失敗:', e);
+      alert('呼叫 Echo API 失敗: ' + (e?.message || String(e)));
+    }
+  };
+
   if (loading) {
     return (
       <div className="container">
@@ -99,6 +128,9 @@ const Home = () => {
         <div style={{ marginBottom: '20px' }}>
           <button className="button" onClick={handleGetToken} style={{ marginRight: '10px' }}>
             獲取 JWT Token
+          </button>
+          <button className="button" onClick={callEchoApi} style={{ marginRight: '10px' }}>
+            呼叫 Echo API（帶 id token）
           </button>
           <button className="button" onClick={handleSignOut} style={{ backgroundColor: '#dc3545' }}>
             登出

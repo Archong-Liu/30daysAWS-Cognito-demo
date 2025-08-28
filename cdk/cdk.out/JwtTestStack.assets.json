@@ -1,0 +1,36 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "f115f7fb07e2db99ab19b754e003ae31f4345b17f8e2860a4efafa5ddf9a8db8": {
+      "displayName": "JwtEchoFunction/Code",
+      "source": {
+        "path": "asset.f115f7fb07e2db99ab19b754e003ae31f4345b17f8e2860a4efafa5ddf9a8db8",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "390402542308-ap-east-1-29729c93": {
+          "bucketName": "cdk-hnb659fds-assets-390402542308-ap-east-1",
+          "objectKey": "f115f7fb07e2db99ab19b754e003ae31f4345b17f8e2860a4efafa5ddf9a8db8.zip",
+          "region": "ap-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::390402542308:role/cdk-hnb659fds-file-publishing-role-390402542308-ap-east-1"
+        }
+      }
+    },
+    "4935ced77e2bd0f624e902d42c31ad7cc981ea7c57dd7c45465add68e440bef8": {
+      "displayName": "JwtTestStack Template",
+      "source": {
+        "path": "JwtTestStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "390402542308-ap-east-1-16d90168": {
+          "bucketName": "cdk-hnb659fds-assets-390402542308-ap-east-1",
+          "objectKey": "4935ced77e2bd0f624e902d42c31ad7cc981ea7c57dd7c45465add68e440bef8.json",
+          "region": "ap-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::390402542308:role/cdk-hnb659fds-file-publishing-role-390402542308-ap-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
